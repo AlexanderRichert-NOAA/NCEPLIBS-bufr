@@ -39,7 +39,7 @@ jobs:
         echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main" | sudo tee /etc/apt/sources.list.d/oneAPI.list
         sudo apt-get update
         if [ "${{ matrix.compilers }}" == "CC=icx FC=ifx" ]; then
-            sudo apt-get install intel-oneapi-compiler-fortran-2024.2 intel-oneapi-dpcpp-cpp-2024.2
+            sudo apt-get install intel-oneapi-compiler-fortran-2025.3 intel-oneapi-dpcpp-cpp-2025.3
         else
             sudo apt-get install intel-oneapi-openmp intel-oneapi-compiler-fortran-2023.2.1 intel-oneapi-compiler-dpcpp-cpp-and-cpp-classic-2023.2.1
         fi
