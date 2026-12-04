@@ -30,9 +30,7 @@ NCEPLIBS-bufr is used by numerous other projects including:
 To submit bug reports, feature requests, or other code-related issues including installation and usage questions,
 please create a [GitHub issue](https://github.com/NOAA-EMC/NCEPLIBS-bufr/issues).
 
-For general NCEPLIBS inquiries, contact [Hang Lei](mailto:hang.lei@noaa.gov) or [Alex Richert](mailto:alexander.richert@noaa.gov).
-For issues and pull requests in other repositories (e.g., ufs-weather-model) requiring NCEPLIBS team attention, please tag
-'[@NOAA-EMC/nceplibs](https://github.com/orgs/NOAA-EMC/teams/nceplibs)'.
+For general NCEPLIBS inquiries, contact [Hang Lei](mailto:hang.lei@noaa.gov) or [Alex Richert](mailto:alexander.richert@noaa.gov). For issues and pull requests in other repositories (e.g., ufs-weather-model) requiring NCEPLIBS team attention, please tag '@NOAA-EMC/nceplibs'.
 
 ## Authors
 
