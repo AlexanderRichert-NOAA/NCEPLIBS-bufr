@@ -136,6 +136,5 @@ endif()
 
 # Generate doxygen documentation if desired.
 if(ENABLE_DOCS)
-  find_package(Doxygen REQUIRED)
   add_subdirectory(docs)
 endif()
