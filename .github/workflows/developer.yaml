@@ -63,8 +63,17 @@ jobs:
     - name: test
       run: |
         cd bufr/build
-        ctest --verbose --output-on-failure --rerun-failed
+        ctest --verbose --output-on-failure --no-tests=error
         gcovr --gcov-executable gcov-12 --root .. -v  --html-details --exclude ../test --exclude CMakeFiles --print-summary --exclude-unreachable-branches --exclude-throw-branches --decisions --gcov-ignore-parse-errors=suspicious_hits.warn_once_per_file -o test-coverage.html
+        cd ..
+        gcovr --gcov-executable gcov-12 --root . --xml-pretty --exclude test --exclude build/CMakeFiles --gcov-ignore-parse-errors=suspicious_hits.warn_once_per_file -o coverage.xml build
+
+    - name: Save coverage report
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: coverage-report
+        path: bufr/coverage.xml
+        if-no-files-found: error
 
     - name: cache-data
       if: steps.cache-data.outputs.cache-hit != 'true'
@@ -84,3 +93,10 @@ jobs:
         name: docs
         path: |
           bufr/build-docs/docs/html
+
+  validate-coverage:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    needs: developer
+    uses: NOAA-EMC/ci-validate-pr/.github/workflows/validate-coverage.yaml@develop
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
